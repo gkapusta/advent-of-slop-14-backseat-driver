@@ -25,7 +25,7 @@ back seat Babcia holds her lane and drives into everything in it.
 - **sound**: off at the start. Kept quiet, because the microphone is listening.
 
 Speech recognition is the browser's own (the Web Speech API). It works in Chrome, Edge and Safari. Chrome sends
-the sound to Google's speech service to have it written down. Words arrive about half a second after they are
+the sound to Google's speech service to have it written down. Words arrive a moment after they are
 said, so say them early. What it heard is shown in the corner.
 
 Firefox has no speech recognition: there the arrow keys and space do the same.
