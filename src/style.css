@@ -1,0 +1,244 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(#2f7fe0 0%, #8fc3f5 38%, #dce9f8 62%);
+  color: #fff;
+  font-family: ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#view {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: block;
+}
+
+header {
+  position: fixed;
+  left: 16px;
+  top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  text-shadow: 0 2px 0 rgb(20 40 90 / 0.55);
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+button {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.85;
+  text-shadow: inherit;
+}
+
+button[aria-pressed='true'] {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+#lang {
+  display: flex;
+  gap: 8px;
+}
+
+#panel {
+  position: fixed;
+  left: 50%;
+  bottom: 9%;
+  width: min(520px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  padding: 18px 22px 16px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: rgb(20 30 70 / 0.82);
+  text-align: center;
+  box-shadow: 0 6px 0 rgb(10 16 40 / 0.5);
+}
+
+#panel p {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+#panel #note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+#go {
+  padding: 10px 34px 11px;
+  border-radius: 999px;
+  background: #ffd23f;
+  color: #1c1a17;
+  font-size: 22px;
+  font-weight: 800;
+  opacity: 1;
+  text-shadow: none;
+  box-shadow: 0 5px 0 #b8860b;
+}
+
+#go:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #b8860b;
+}
+
+#hud {
+  position: fixed;
+  left: 18px;
+  bottom: 14px;
+  text-shadow: 0 3px 0 rgb(20 40 90 / 0.6);
+  pointer-events: none;
+}
+
+#place {
+  font-size: 76px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.95;
+  color: #ffd23f;
+  -webkit-text-stroke: 2px #1c1a17;
+}
+
+#lap {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 12px 3px;
+  border-radius: 999px;
+  background: rgb(20 30 70 / 0.7);
+  font-size: 18px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+#count {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  font-size: 150px;
+  font-weight: 800;
+  font-style: italic;
+  color: #ffd23f;
+  -webkit-text-stroke: 4px #1c1a17;
+  text-shadow: 0 8px 0 rgb(20 40 90 / 0.5);
+  pointer-events: none;
+}
+
+#mic {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  max-width: 60vw;
+  padding: 5px 12px 6px;
+  border-radius: 999px;
+  background: rgb(20 30 70 / 0.7);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+#mic:empty {
+  display: none;
+}
+
+#mic[data-state='listening']::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #ff4d4d;
+}
+
+.bubble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 7px 13px 8px;
+  border: 3px solid #1c1a17;
+  border-radius: 16px;
+  background: #fffdf5;
+  color: #1c1a17;
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#you {
+  background: #ffd23f;
+  font-size: 22px;
+  font-style: italic;
+}
+
+#result {
+  position: fixed;
+  right: 18px;
+  top: 64px;
+  margin: 0;
+  padding: 12px 20px 12px 44px;
+  border-radius: 16px;
+  background: rgb(20 30 70 / 0.82);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#result .me {
+  color: #ffd23f;
+}
+
+@media (max-width: 719px) {
+  /* The badge spans the top of a narrow screen. */
+  header {
+    top: 38px;
+    left: 12px;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+  h1 {
+    font-size: 22px;
+    width: 100%;
+  }
+  #place {
+    font-size: 54px;
+  }
+  #count {
+    font-size: 96px;
+  }
+  #result {
+    top: 110px;
+    font-size: 16px;
+  }
+  .bubble {
+    font-size: 14px;
+  }
+  #you {
+    font-size: 17px;
+  }
+}

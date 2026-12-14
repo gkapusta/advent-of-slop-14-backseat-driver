@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <title>Babcia, w lewo!</title>
+    <meta name="description" content="A kart race in the snow, steered by voice. Babcia drives. You sit in the back and shout LEFT, RIGHT and FIRE, and she throws pierogi at whoever is in front." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Babcia, w lewo!" />
+    <meta property="og:description" content="A kart race in the snow, steered by voice. Babcia drives. You sit in the back and shout LEFT, RIGHT and FIRE, and she throws pierogi at whoever is in front." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -16,7 +16,31 @@
   </head>
   <body>
     <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="14" name="Backseat driver"></advent-badge>
+    <main>
+      <canvas id="view" aria-label="A kart race on a snowy mountain road, seen from behind Babcia's kart."></canvas>
+      <header>
+        <h1>Babcia, w lewo!</h1>
+        <span id="lang" role="group" aria-label="Language of the commands">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="pl" aria-pressed="false">polski</button>
+        </span>
+        <button id="sound" type="button" aria-pressed="false">sound off</button>
+      </header>
+      <div id="hud" hidden>
+        <div id="place">6th</div>
+        <div id="lap">lap 1/3</div>
+      </div>
+      <div id="count" hidden></div>
+      <ol id="result" hidden></ol>
+      <div id="her" class="bubble" hidden></div>
+      <div id="you" class="bubble" hidden></div>
+      <div id="mic" aria-live="polite"></div>
+      <div id="panel">
+        <p>Babcia drives. You sit in the back and tell her how.</p>
+        <button id="go" type="button">Get in</button>
+        <p id="note"></p>
+      </div>
+    </main>
   </body>
 </html>
